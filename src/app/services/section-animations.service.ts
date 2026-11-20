@@ -10,9 +10,8 @@ export interface SectionAnimationConfig {
   exitEnabled?: boolean;
 }
 
-const isMobile = (): boolean =>
-  window.matchMedia('(pointer: coarse), (max-width: 768px)').matches ||
-  navigator.maxTouchPoints > 0;
+const isMobileScreen = (): boolean =>
+  typeof window !== 'undefined' && window.innerWidth <= 768;
 
 @Injectable({
   providedIn: 'root',
@@ -23,20 +22,17 @@ export class SectionAnimationsService {
   // SPLIT TITLE  — wrap each word in a mask for a theatrical reveal
   // ──────────────────────────────────────────────────────────────
   splitTitle(el: HTMLElement): void {
-    const words = el.textContent?.split(' ') ?? [];
+    const words = el.textContent?.trim().split(/\s+/) ?? [];
     el.innerHTML = words
       .map(
         (w) =>
           `<span class="word-mask"><span class="word-inner">${w}</span></span>`
       )
       .join(' ');
-
-    // Preserve gradient-text class on the whole element
-    // (clip applied per span won't carry gradient — re-apply it)
   }
 
   // ──────────────────────────────────────────────────────────────
-  // INIT SECTION  — scan-line, split-title reveal, parallax exit
+  // INIT SECTION  — scan-line, split-title reveal, hardware exit
   // ──────────────────────────────────────────────────────────────
   initSectionAnimation(config: SectionAnimationConfig): void {
     const { sectionSelector, titleSelector, exitEnabled = true } = config;
@@ -45,17 +41,14 @@ export class SectionAnimationsService {
     if (!section) return;
 
     section.style.position = 'relative';
-    section.style.overflow = 'hidden';
 
-    const mobile = isMobile();
+    const mobile = isMobileScreen();
 
     // ── inject scan-line (desktop only) ──────────────────────
     if (!mobile) {
       const scanLine = document.createElement('div');
       scanLine.className = 'section-scan-line';
       section.appendChild(scanLine);
-
-      // Will be fired on scroll enter below
       (section as any).__scanLine = scanLine;
     }
 
@@ -67,55 +60,39 @@ export class SectionAnimationsService {
 
       ScrollTrigger.create({
         trigger: section,
-        start: 'top 82%',
+        start: 'top 85%',
         once: true,
         onEnter: () => {
           const scanLine = (section as any).__scanLine;
           if (scanLine) scanLine.style.animationPlayState = 'running';
 
-          // Animate each word-inner upward out of its mask
+          // Animate each word-inner upward out of its mask (GPU transform)
           gsap.to(titleEl.querySelectorAll('.word-inner'), {
             y: 0,
-            duration: mobile ? 0.5 : 0.8,
-            stagger: mobile ? 0.04 : 0.07,
-            ease: 'power4.out',
+            duration: mobile ? 0.45 : 0.75,
+            stagger: mobile ? 0.03 : 0.06,
+            ease: 'power3.out',
+            force3D: true,
           });
 
           // Underline grows
-          setTimeout(() => titleEl.classList.add('title-visible'), mobile ? 400 : 600);
+          setTimeout(() => titleEl.classList.add('title-visible'), mobile ? 350 : 500);
         },
       });
     }
 
-    // ── exit animation ────────────────────────────────────────
-    if (exitEnabled) {
-      if (mobile) {
-        // Mobile: opacity only — NO blur/scale (both cause jank)
-        gsap.to(section, {
-          opacity: 0.2,
-          ease: 'none',
-          scrollTrigger: {
-            trigger: section,
-            start: 'bottom 20%',
-            end: 'bottom top',
-            scrub: 1,
-          },
-        });
-      } else {
-        // Desktop: full cinematic exit
-        gsap.to(section, {
-          opacity: 0.12,
-          scale: 0.97,
-          filter: 'blur(6px)',
-          ease: 'none',
-          scrollTrigger: {
-            trigger: section,
-            start: 'bottom 15%',
-            end: 'bottom top',
-            scrub: 2,
-          },
-        });
-      }
+    // ── exit animation (GPU optimized, zero blur, skip on mobile to prevent scroll stutter) ──
+    if (exitEnabled && !mobile) {
+      gsap.to(section, {
+        opacity: 0.25,
+        ease: 'none',
+        scrollTrigger: {
+          trigger: section,
+          start: 'bottom 18%',
+          end: 'bottom top',
+          scrub: 1,
+        },
+      });
     }
   }
 

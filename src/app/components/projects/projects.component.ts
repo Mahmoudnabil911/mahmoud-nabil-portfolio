@@ -163,7 +163,6 @@ export class ProjectsComponent implements AfterViewInit {
       image: 'lms',
       technologies: ['Angular', 'SCSS', 'RxJS', 'GSAP', 'REST API'],
       demoUrl: '#',
-      detailRoute: '/projects/aredo-hr',
       highlights: ['Video Streaming', 'Progress Tracking', 'Interactive UI'],
       inProgress: true,
     },
@@ -184,6 +183,11 @@ export class ProjectsComponent implements AfterViewInit {
   }
 
   init3DTilt(): void {
+    // Only enable on desktop pointer devices — skip on mobile/touch for smooth 60 FPS scrolling
+    if (typeof window !== 'undefined' && (window.innerWidth <= 992 || window.matchMedia('(pointer: coarse)').matches)) {
+      return;
+    }
+
     const cards = document.querySelectorAll('.project-card');
     cards.forEach((card: any) => {
       card.addEventListener('mousemove', (e: MouseEvent) => {

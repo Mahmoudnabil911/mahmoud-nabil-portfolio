@@ -144,14 +144,14 @@ export class HeroComponent implements OnInit, OnDestroy, AfterViewInit {
     });
   }
 
-  // ── Exit animation — no blur on mobile ───────────────────────
+  // ── Exit animation — GPU transform and opacity only (zero blur) ──
   initHeroExit(): void {
     const mobile = isMobile();
 
     if (mobile) {
-      // Simple opacity fade only — no scale/blur (GPU heavy)
       gsap.to('.hero-content', {
         opacity: 0,
+        y: -30,
         ease: 'none',
         scrollTrigger: {
           trigger: '.hero',
@@ -163,15 +163,13 @@ export class HeroComponent implements OnInit, OnDestroy, AfterViewInit {
     } else {
       gsap.to('.hero-content', {
         opacity: 0,
-        y: -80,
-        scale: 0.9,
-        filter: 'blur(10px)',
+        y: -60,
         ease: 'none',
         scrollTrigger: {
           trigger: '.hero',
           start: 'center top',
           end: 'bottom top',
-          scrub: 1.5,
+          scrub: 1.2,
         },
       });
 
@@ -246,8 +244,22 @@ export class HeroComponent implements OnInit, OnDestroy, AfterViewInit {
       my = -9999;
     });
 
+    let isVisible = true;
+    if (typeof IntersectionObserver !== 'undefined') {
+      const observer = new IntersectionObserver(
+        ([entry]) => {
+          isVisible = entry.isIntersecting;
+        },
+        { threshold: 0.02 }
+      );
+      observer.observe(hero);
+    }
+
     const draw = () => {
       requestAnimationFrame(draw);
+
+      // Save CPU/GPU — pause animation loop when hero is off-screen
+      if (!isVisible) return;
       
       // Auto-recheck dimensions if initialized before layout
       if (canvas.width <= 0 || canvas.height <= 0) {

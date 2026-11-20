@@ -301,6 +301,40 @@ input, textarea {
 }
 
 /* ── Accessibility & Performance ────────────────────────────────────────── */
+@media (max-width: 768px) {
+  html, body {
+    overflow-x: hidden;
+    max-width: 100vw;
+    -webkit-overflow-scrolling: touch;
+  }
+
+  /* Disable expensive continuous background noise & scan lines on mobile */
+  .noise-overlay,
+  .section-scan-line,
+  .cursor-trail-canvas {
+    display: none !important;
+  }
+
+  /* GPU layer optimization for smooth 60fps touch scrolling */
+  .hero-content,
+  .project-card,
+  .skill-category,
+  .timeline-content,
+  .contact-card,
+  .stat-card {
+    will-change: transform, opacity;
+    transform: translateZ(0);
+    -webkit-transform: translateZ(0);
+    backface-visibility: hidden;
+    -webkit-backface-visibility: hidden;
+  }
+
+  .section-title {
+    font-size: clamp(2rem, 7vw, 2.8rem);
+    margin-bottom: 2.8rem;
+  }
+}
+
 @media (prefers-reduced-motion: reduce) {
   *, *::before, *::after {
     animation-duration: 0.01ms !important;
