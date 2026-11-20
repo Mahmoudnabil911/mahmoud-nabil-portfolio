@@ -18,7 +18,7 @@ const isMobile = (): boolean =>
 export class HeroComponent implements OnInit, OnDestroy, AfterViewInit {
   typedText = '';
   fullText =
-    'Building high-performance React and Angular applications with modern UI/UX and scalable frontend architecture.';
+    'Building high-performance React, React Native, and Angular applications with modern UI/UX and scalable frontend architecture.';
   typingInterval: any;
 
   ngOnInit(): void {
@@ -291,8 +291,8 @@ export class HeroComponent implements OnInit, OnDestroy, AfterViewInit {
 
   downloadCV(): void {
     const link = document.createElement('a');
-    link.href = '/assets/cv/Mahmoud_Nabil.pdf';
-    link.download = 'Mahmoud_Nabil.pdf';
+    link.href = '/assets/cv/Mahmoud_Nabil_CV.pdf';
+    link.download = 'Mahmoud_Nabil_CV.pdf';
     link.click();
   }
 

@@ -17,8 +17,8 @@ export class ExperienceComponent implements AfterViewInit {
       company: 'Dopave',
       position: 'Angular Developer',
       type: 'Hybrid',
-      period: 'Mar 2024 - Present',
-      duration: '1 yr 9 mos',
+      period: 'Mar 2024 - Jul 2026',
+      duration: '2 yrs 4 mos',
       location: 'Cairo, Egypt',
       description: '',
       achievements: [

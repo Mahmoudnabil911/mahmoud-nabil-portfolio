@@ -14,6 +14,31 @@ gsap.registerPlugin(ScrollTrigger);
 export class ProjectsComponent implements AfterViewInit {
   projects = [
     {
+      title: 'Aredo HR',
+      subtitle: 'Attendance & HR Mobile App',
+      description:
+        'Built a cross-platform HR and attendance app (Android & iOS) for a company client, covering full employee and department-manager workflows. Features biometric authentication (fingerprint/Face ID), live face capture with backend liveness detection, geofencing-based attendance, and device binding with secure storage.',
+      image: '/assets/Group.png',
+      imageClass: 'contain-img',
+      technologies: [
+        'React Native (Expo)',
+        'TypeScript',
+        'React Navigation',
+        'TanStack Query',
+        'Axios',
+        'Biometrics',
+        'Geolocation',
+        'Secure Storage',
+      ],
+      demoUrl: '#',
+      highlights: [
+        'Biometric Auth',
+        'Geofencing',
+        'Device Binding',
+        'Cross-Platform',
+      ],
+    },
+    {
       title: 'Dr. Saif Clinic',
       subtitle: 'ERP & CRM Dashboard',
       description:
@@ -106,7 +131,7 @@ export class ProjectsComponent implements AfterViewInit {
         'Developed the interactive frontend platform for a luxury urban destination in Sofia, showcasing dynamic business portfolios including co-working spaces, retail, and smart mobility solutions with a focus on immersive user experiences.',
       image: '/assets/white-logo.png',
       imageClass: 'contain-img',
-      technologies: ['Angular', 'TypeScript', 'Bootstrap', 'State Management'],
+      technologies: ['Angular', 'TypeScript', 'SCSS', 'GSAP', 'RESTful APIs'],
       demoUrl: 'https://antika.world/',
       highlights: [
         'Cultural Experiences',
