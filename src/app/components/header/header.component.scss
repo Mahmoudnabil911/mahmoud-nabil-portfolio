@@ -55,23 +55,18 @@
 
 .logo-text {
   font-family: var(--font-serif);
-  font-size: 1.5rem;
+  font-size: 1.55rem;
   font-weight: 700;
-  letter-spacing: 0.08em;
+  letter-spacing: 0.04em;
   color: var(--text-primary);
   display: inline-flex;
   align-items: baseline;
+}
 
-  &::after {
-    content: '';
-    display: inline-block;
-    width: 6px;
-    height: 6px;
-    border-radius: 50%;
-    background: var(--color-terracotta);
-    margin-left: 4px;
-    vertical-align: middle;
-  }
+.logo-dot {
+  color: var(--color-terracotta);
+  font-family: var(--font-serif);
+  margin: 0 1px;
 }
 
 .nav {

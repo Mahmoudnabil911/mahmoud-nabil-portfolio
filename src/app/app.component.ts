@@ -42,20 +42,13 @@ export class AppComponent implements OnInit, AfterViewInit, OnDestroy {
     this.zone.runOutsideAngular(() => {
       this.runPreloader();
 
-      // Heavy desktop-only effects — skip on mobile
       if (!isMobile()) {
-        this.initParticleTrail();
         this.initMagneticButtons();
       } else {
-        // Hide canvas on mobile immediately
-        const canvas = document.getElementById('cursor-trail-canvas');
-        if (canvas) canvas.style.display = 'none';
         // Disable noise animation on mobile
         const noise = document.querySelector('.noise-overlay') as HTMLElement;
         if (noise) noise.style.animation = 'none';
       }
-
-      this.initCustomCursor();
     });
   }
 
