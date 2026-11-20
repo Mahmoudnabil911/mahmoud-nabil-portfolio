@@ -93,11 +93,11 @@ export class HeroComponent implements OnInit, OnDestroy, AfterViewInit {
         '-=0.2',
       );
 
-    // CTA button shimmer — desktop only
+    // CTA button pulse — desktop only
     if (!mobile) {
       tl.to('.btn-primary', {
-        boxShadow: '0 0 40px rgba(102,126,234,0.6)',
-        duration: 1.2,
+        boxShadow: '0 8px 30px rgba(184, 111, 82, 0.28)',
+        duration: 1.6,
         repeat: -1,
         yoyo: true,
         ease: 'sine.inOut',
@@ -251,7 +251,7 @@ export class HeroComponent implements OnInit, OnDestroy, AfterViewInit {
 
         ctx.beginPath();
         ctx.arc(n.x, n.y, n.r, 0, Math.PI * 2);
-        ctx.fillStyle = 'rgba(102,126,234,0.45)';
+        ctx.fillStyle = 'rgba(184, 111, 82, 0.45)';
         ctx.fill();
       });
 
@@ -265,7 +265,7 @@ export class HeroComponent implements OnInit, OnDestroy, AfterViewInit {
             ctx.beginPath();
             ctx.moveTo(nodes[i].x, nodes[i].y);
             ctx.lineTo(nodes[j].x, nodes[j].y);
-            ctx.strokeStyle = `rgba(102,126,234,${0.13 * (1 - d / 130)})`;
+            ctx.strokeStyle = `rgba(169, 154, 136, ${0.16 * (1 - d / 130)})`;
             ctx.lineWidth = 0.7;
             ctx.stroke();
           }

@@ -5,13 +5,13 @@ import { BehaviorSubject, Observable } from 'rxjs';
   providedIn: 'root',
 })
 export class ThemeService {
-  private darkModeSubject = new BehaviorSubject<boolean>(true);
+  private darkModeSubject = new BehaviorSubject<boolean>(false);
   public darkMode$: Observable<boolean> = this.darkModeSubject.asObservable();
 
   constructor() {
-    // Load theme from localStorage or default to dark
+    // Load theme from localStorage or default to warm contemporary light mode (Soft Ivory + Warm Sand)
     const savedTheme = localStorage.getItem('theme');
-    const isDark = savedTheme ? savedTheme === 'dark' : true;
+    const isDark = savedTheme ? savedTheme === 'dark' : false;
     this.setTheme(isDark);
   }
 

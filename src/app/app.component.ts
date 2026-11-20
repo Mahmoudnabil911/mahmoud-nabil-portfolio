@@ -253,17 +253,17 @@ export class AppComponent implements OnInit, AfterViewInit, OnDestroy {
       my = e.clientY;
     });
 
-    const colors = [240, 270, 300, 200];
+    const colors = [22, 32, 42, 85]; // Warm terracotta (22°), Warm Sand/Taupe (32°, 42°), Muted Sage (85°)
 
     const spawnParticle = () => {
       particles.push({
         x: mx + (Math.random() - 0.5) * 8,
         y: my + (Math.random() - 0.5) * 8,
-        vx: (Math.random() - 0.5) * 2,
-        vy: (Math.random() - 0.5) * 2 - 0.5,
+        vx: (Math.random() - 0.5) * 1.5,
+        vy: (Math.random() - 0.5) * 1.5 - 0.3,
         life: 1,
         maxLife: 0.5 + Math.random() * 0.5,
-        r: 2 + Math.random() * 4,
+        r: 1.5 + Math.random() * 3,
         hue: colors[Math.floor(Math.random() * colors.length)],
       });
     };
@@ -280,7 +280,7 @@ export class AppComponent implements OnInit, AfterViewInit, OnDestroy {
         const p = particles[i];
         p.x += p.vx;
         p.y += p.vy;
-        p.vy -= 0.04;
+        p.vy -= 0.03;
         p.life -= 0.025 / p.maxLife;
         if (p.life <= 0) {
           particles.splice(i, 1);
@@ -289,7 +289,7 @@ export class AppComponent implements OnInit, AfterViewInit, OnDestroy {
 
         const radius = p.r * p.life;
         ctx.save();
-        ctx.globalAlpha = p.life * 0.7;
+        ctx.globalAlpha = p.life * 0.5;
         const grad = ctx.createRadialGradient(
           p.x,
           p.y,
@@ -298,8 +298,8 @@ export class AppComponent implements OnInit, AfterViewInit, OnDestroy {
           p.y,
           radius * 2.5,
         );
-        grad.addColorStop(0, `hsla(${p.hue}, 90%, 70%, 1)`);
-        grad.addColorStop(1, `hsla(${p.hue}, 90%, 70%, 0)`);
+        grad.addColorStop(0, `hsla(${p.hue}, 48%, 62%, 0.8)`);
+        grad.addColorStop(1, `hsla(${p.hue}, 48%, 62%, 0)`);
         ctx.fillStyle = grad;
         ctx.beginPath();
         ctx.arc(p.x, p.y, radius * 2.5, 0, Math.PI * 2);

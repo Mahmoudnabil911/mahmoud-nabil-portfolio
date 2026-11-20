@@ -7,13 +7,13 @@
                 <div class="image-frame">
                     <svg class="profile-svg" viewBox="0 0 200 200" xmlns="http://www.w3.org/2000/svg">
                         <defs>
-                            <linearGradient id="codeGradient" x1="0%" y1="0%" x2="100%" y2="100%">
-                                <stop offset="0%" style="stop-color:#667eea;stop-opacity:1" />
-                                <stop offset="50%" style="stop-color:#764ba2;stop-opacity:1" />
-                                <stop offset="100%" style="stop-color:#f093fb;stop-opacity:1" />
+                            <linearGradient id="warmArchitecturalGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+                                <stop offset="0%" style="stop-color:#B86F52;stop-opacity:1" />
+                                <stop offset="50%" style="stop-color:#A99A88;stop-opacity:1" />
+                                <stop offset="100%" style="stop-color:#929B83;stop-opacity:1" />
                             </linearGradient>
-                            <filter id="glow">
-                                <feGaussianBlur stdDeviation="3" result="coloredBlur" />
+                            <filter id="softGlow">
+                                <feGaussianBlur stdDeviation="2" result="coloredBlur" />
                                 <feMerge>
                                     <feMergeNode in="coloredBlur" />
                                     <feMergeNode in="SourceGraphic" />
@@ -22,50 +22,50 @@
                         </defs>
 
                         <!-- Animated background circles -->
-                        <circle cx="100" cy="100" r="80" fill="none" stroke="url(#codeGradient)" stroke-width="2"
-                            opacity="0.3">
-                            <animate attributeName="r" values="80;85;80" dur="3s" repeatCount="indefinite" />
+                        <circle cx="100" cy="100" r="82" fill="none" stroke="url(#warmArchitecturalGrad)" stroke-width="1.5"
+                            opacity="0.35">
+                            <animate attributeName="r" values="82;87;82" dur="4s" repeatCount="indefinite" />
                         </circle>
-                        <circle cx="100" cy="100" r="90" fill="none" stroke="url(#codeGradient)" stroke-width="1"
+                        <circle cx="100" cy="100" r="92" fill="none" stroke="url(#warmArchitecturalGrad)" stroke-width="1"
                             opacity="0.2">
-                            <animate attributeName="r" values="90;95;90" dur="4s" repeatCount="indefinite" />
+                            <animate attributeName="r" values="92;96;92" dur="5s" repeatCount="indefinite" />
                         </circle>
 
-                        <!-- Terminal window -->
-                        <rect x="40" y="50" width="120" height="100" rx="8" fill="#1a1a2e" stroke="url(#codeGradient)"
-                            stroke-width="2" />
+                        <!-- Architectural Terminal / Monograph window -->
+                        <rect x="38" y="48" width="124" height="104" rx="4" fill="#292B28" stroke="url(#warmArchitecturalGrad)"
+                            stroke-width="1.5" />
 
-                        <!-- Terminal dots -->
-                        <circle cx="52" cy="62" r="3" fill="#ff6b6b" />
-                        <circle cx="64" cy="62" r="3" fill="#feca57" />
-                        <circle cx="76" cy="62" r="3" fill="#48dbfb" />
+                        <!-- Editorial dots in Warm Sand, Terracotta & Sage -->
+                        <circle cx="52" cy="60" r="3" fill="#B86F52" />
+                        <circle cx="64" cy="60" r="3" fill="#E9DFD0" />
+                        <circle cx="76" cy="60" r="3" fill="#929B83" />
 
-                        <!-- Code lines with animation -->
-                        <g filter="url(#glow)">
-                            <line x1="50" y1="80" x2="90" y2="80" stroke="#667eea" stroke-width="2"
+                        <!-- Code / layout lines with animation -->
+                        <g filter="url(#softGlow)">
+                            <line x1="50" y1="80" x2="90" y2="80" stroke="#B86F52" stroke-width="2"
                                 stroke-linecap="round">
-                                <animate attributeName="x2" values="50;90;50" dur="2s" repeatCount="indefinite" />
+                                <animate attributeName="x2" values="50;90;50" dur="2.4s" repeatCount="indefinite" />
                             </line>
-                            <line x1="50" y1="95" x2="120" y2="95" stroke="#764ba2" stroke-width="2"
+                            <line x1="50" y1="95" x2="120" y2="95" stroke="#E9DFD0" stroke-width="1.8"
                                 stroke-linecap="round">
-                                <animate attributeName="x2" values="50;120;50" dur="2.5s" repeatCount="indefinite" />
+                                <animate attributeName="x2" values="50;120;50" dur="3s" repeatCount="indefinite" />
                             </line>
-                            <line x1="50" y1="110" x2="100" y2="110" stroke="#f093fb" stroke-width="2"
+                            <line x1="50" y1="110" x2="100" y2="110" stroke="#929B83" stroke-width="1.8"
                                 stroke-linecap="round">
-                                <animate attributeName="x2" values="50;100;50" dur="3s" repeatCount="indefinite" />
+                                <animate attributeName="x2" values="50;100;50" dur="3.4s" repeatCount="indefinite" />
                             </line>
-                            <line x1="50" y1="125" x2="80" y2="125" stroke="#667eea" stroke-width="2"
+                            <line x1="50" y1="125" x2="80" y2="125" stroke="#A99A88" stroke-width="1.8"
                                 stroke-linecap="round">
-                                <animate attributeName="x2" values="50;80;50" dur="2.2s" repeatCount="indefinite" />
+                                <animate attributeName="x2" values="50;80;50" dur="2.6s" repeatCount="indefinite" />
                             </line>
                         </g>
 
-                        <!-- Cursor blink -->
-                        <rect x="125" y="122" width="8" height="12" fill="url(#codeGradient)">
-                            <animate attributeName="opacity" values="1;0;1" dur="1s" repeatCount="indefinite" />
+                        <!-- Cursor blink in Terracotta -->
+                        <rect x="125" y="122" width="7" height="10" fill="#B86F52">
+                            <animate attributeName="opacity" values="1;0;1" dur="1.1s" repeatCount="indefinite" />
                         </rect>
                     </svg>
-                    <div class="frame-glow"></div>
+                    <div class="frame-accent"></div>
                 </div>
             </div>
 
@@ -105,7 +105,7 @@
                                     d="M21.11 10.51c-.65-2.22-3.08-4.14-5.22-5.46a16.89 16.89 0 0 0-8-2.61C4.38 2.05 2 4.46 2 7.82c0 2.23 1 4.54 2.8 6.44C6.54 16.12 9.07 18 11.89 18a10 10 0 0 0 4.7-1.18c.84-.42 1.63-1 2.3-1.63.76-.73 1.11-1.78.89-2.8-.2-.84-.94-1.39-1.78-1.39-1.16 0-1.89-1-1.57-2.1.24-.8.95-1.39 1.78-1.39 1.16 0 2.21-.6 2.8-1.6.36-.6.44-1.29.1-1.92Z" />
                             </svg>
                         </span>
-                        <span class="spec-text">UI/UX Design</span>
+                        <span class="spec-text">UI/UX Craft</span>
                     </div>
                     <div class="spec-item">
                         <span class="spec-icon">
@@ -116,7 +116,7 @@
                                     d="M4 14a1 1 0 0 1-.78-1.63l9.9-10.2a.5.5 0 0 1 .86.46l-1.92 6.02A1 1 0 0 0 13 10h7a1 1 0 0 1 .78 1.63l-9.9 10.2a.5.5 0 0 1-.86-.46l1.92-6.02A1 1 0 0 0 11 14z" />
                             </svg>
                         </span>
-                        <span class="spec-text">Performance Optimization</span>
+                        <span class="spec-text">Performance Tuning</span>
                     </div>
                     <div class="spec-item">
                         <span class="spec-icon">
@@ -131,7 +131,7 @@
                                 <path d="M5 18H3" />
                             </svg>
                         </span>
-                        <span class="spec-text">Advanced Animations</span>
+                        <span class="spec-text">Fluid Motion (GSAP)</span>
                     </div>
                     <div class="spec-item">
                         <span class="spec-icon">
@@ -144,14 +144,15 @@
                                 <path d="M10 22h4" />
                             </svg>
                         </span>
-                        <span class="spec-text">Clean Code</span>
+                        <span class="spec-text">Clean Architecture</span>
                     </div>
                 </div>
             </div>
         </div>
 
         <div class="stats-grid">
-            <div class="stat-card" *ngFor="let stat of stats">
+            <div class="stat-card" *ngFor="let stat of stats; let i = index">
+                <div class="stat-index">0{{ i + 1 }} /</div>
                 <h4 class="stat-value">{{ stat.value }}</h4>
                 <p class="stat-label">{{ stat.label }}</p>
             </div>

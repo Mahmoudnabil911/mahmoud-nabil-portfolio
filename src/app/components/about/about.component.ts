@@ -108,9 +108,9 @@ export class AboutComponent implements OnInit, AfterViewInit {
               el.textContent = obj.val + stat.suffix;
             },
           });
-          // Glow pulse at end
+          // Refined warm accent pulse at end
           gsap.to(el, {
-            textShadow: '0 0 40px rgba(102,126,234,1)',
+            color: '#B86F52',
             duration: 0.4,
             delay: i * 0.15 + 1.8,
             yoyo: true,

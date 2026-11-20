@@ -153,12 +153,12 @@ export class SkillsComponent implements AfterViewInit {
         '-=0.3',
       );
 
-    // Hover: card glow lift
+    // Hover: refined card elevation
     document.querySelectorAll('.skill-category').forEach((card: any) => {
       card.addEventListener('mouseenter', () => {
         gsap.to(card, {
-          y: -8,
-          boxShadow: '0 25px 60px rgba(102,126,234,0.25)',
+          y: -6,
+          boxShadow: '0 16px 40px rgba(41, 43, 40, 0.08)',
           duration: 0.35,
           ease: 'power2.out',
         });

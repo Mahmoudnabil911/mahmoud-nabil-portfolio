@@ -102,7 +102,7 @@ export class ContactComponent implements AfterViewInit {
     document.querySelectorAll('.contact-card').forEach((card: any) => {
       card.addEventListener('mouseenter', () => {
         gsap.to(card, {
-          boxShadow: '0 0 25px rgba(102, 126, 234, 0.4)',
+          boxShadow: '0 8px 25px rgba(184, 111, 82, 0.2)',
           duration: 0.3,
         });
       });
