@@ -36,16 +36,17 @@ main {
 .preloader-inner {
   text-align: center;
   width: 520px;
-  max-width: 92vw;
+  max-width: 90vw;
+  margin: 0 auto;
 }
 
 .preloader-monogram {
   font-family: 'Playfair Display', Georgia, serif;
-  font-size: 3rem;
+  font-size: clamp(2.2rem, 6vw, 3rem);
   font-weight: 700;
   letter-spacing: 0.12em;
   color: #F6F2EA;
-  margin-bottom: 1.5rem;
+  margin-bottom: 1.25rem;
   position: relative;
   display: inline-block;
 
@@ -67,37 +68,40 @@ main {
   background: rgba(246, 242, 234, 0.03);
   border: 1px solid rgba(246, 242, 234, 0.08);
   border-radius: 4px;
-  padding: 1.5rem 1.8rem;
-  margin-bottom: 2rem;
+  padding: 1.4rem clamp(0.75rem, 3.5vw, 1.8rem);
+  margin-bottom: 1.8rem;
   backdrop-filter: blur(8px);
   position: relative;
+  overflow: hidden;
+  box-sizing: border-box;
 }
 
 .pl-line {
   display: block;
   opacity: 0;
   transform: translateY(12px);
-  white-space: nowrap;
-  line-height: 1.9;
-  font-size: 0.78rem;
+  line-height: 1.8;
+  font-size: clamp(0.68rem, 1.9vw, 0.78rem);
   font-weight: 500;
-  letter-spacing: 0.18em;
+  letter-spacing: clamp(0.06em, 1.8vw, 0.16em);
   text-transform: uppercase;
   color: #A99A88;
+  white-space: normal;
+  word-break: break-word;
 
   &#pl-l1 {
     font-family: 'Playfair Display', Georgia, serif;
-    font-size: 1.05rem;
+    font-size: clamp(0.95rem, 2.8vw, 1.1rem);
     font-weight: 600;
     color: #F6F2EA;
-    letter-spacing: 0.1em;
+    letter-spacing: clamp(0.06em, 1.5vw, 0.1em);
     margin-bottom: 0.25rem;
   }
 
   &#pl-l2 {
     color: #B86F52;
     font-weight: 600;
-    font-size: 0.75rem;
+    font-size: clamp(0.68rem, 1.8vw, 0.75rem);
   }
 
   &#pl-l3 {
@@ -110,11 +114,26 @@ main {
 
   &#pl-l5 {
     color: #929B83;
-    font-size: 0.68rem;
-    letter-spacing: 0.12em;
+    font-size: clamp(0.58rem, 1.5vw, 0.68rem);
+    letter-spacing: clamp(0.05em, 1.2vw, 0.1em);
     border-top: 1px solid rgba(246, 242, 234, 0.06);
-    padding-top: 0.5rem;
-    margin-top: 0.5rem;
+    padding-top: 0.45rem;
+    margin-top: 0.45rem;
+  }
+}
+
+@media (max-width: 480px) {
+  .preloader-inner {
+    max-width: 92vw;
+  }
+
+  .preloader-editorial {
+    padding: 1.1rem 0.75rem;
+  }
+
+  .pl-line {
+    line-height: 1.65;
+    margin-bottom: 0.2rem;
   }
 }
 

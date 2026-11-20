@@ -4,10 +4,9 @@ import { ScrollTrigger } from 'gsap/ScrollTrigger';
 
 gsap.registerPlugin(ScrollTrigger);
 
-/** True on any touch / small-screen device */
+/** True on small mobile screens */
 const isMobile = (): boolean =>
-  window.matchMedia('(pointer: coarse), (max-width: 768px)').matches ||
-  navigator.maxTouchPoints > 0;
+  typeof window !== 'undefined' && window.innerWidth <= 768;
 
 @Component({
   selector: 'app-hero',
@@ -28,10 +27,8 @@ export class HeroComponent implements OnInit, OnDestroy, AfterViewInit {
 
   ngAfterViewInit(): void {
     this.initParallax();
-    if (!isMobile()) {
-      // Neural-network canvas — desktop only (O(n²) is too heavy for mobile)
-      this.initHeroParticleCanvas();
-    }
+    // Neural-network particle constellation — reliable on all screens
+    this.initHeroParticleCanvas();
     this.initHeroExit();
   }
 
@@ -191,67 +188,106 @@ export class HeroComponent implements OnInit, OnDestroy, AfterViewInit {
     }
   }
 
-  // ── Neural-network canvas — desktop only ─────────────────────
+  // ── Neural-network canvas — reliable across all devices ─────
   initHeroParticleCanvas(): void {
     const hero = document.querySelector('.hero') as HTMLElement;
     if (!hero) return;
 
+    // Remove existing canvas if any
+    const oldCanvas = hero.querySelector('.hero-particle-canvas');
+    if (oldCanvas) oldCanvas.remove();
+
     const canvas = document.createElement('canvas');
+    canvas.className = 'hero-particle-canvas';
     canvas.style.cssText =
-      'position:absolute;top:0;left:0;width:100%;height:100%;pointer-events:none;z-index:0;';
-    hero.prepend(canvas);
+      'position:absolute;inset:0;width:100%;height:100%;pointer-events:none;z-index:1;';
+    
+    // Insert into hero background or beginning of hero
+    const bg = hero.querySelector('.hero-background');
+    if (bg) {
+      bg.appendChild(canvas);
+    } else {
+      hero.prepend(canvas);
+    }
 
     const ctx = canvas.getContext('2d')!;
     const resize = () => {
-      canvas.width = hero.offsetWidth;
-      canvas.height = hero.offsetHeight;
+      const w = hero.offsetWidth || window.innerWidth;
+      const h = hero.offsetHeight || window.innerHeight;
+      canvas.width = w > 0 ? w : window.innerWidth;
+      canvas.height = h > 0 ? h : window.innerHeight;
     };
     resize();
     window.addEventListener('resize', resize);
 
-    const count = 50; // slightly reduced for performance
-    const nodes = Array.from({ length: count }, () => ({
-      x: Math.random() * canvas.width,
-      y: Math.random() * canvas.height,
-      vx: (Math.random() - 0.5) * 0.35,
-      vy: (Math.random() - 0.5) * 0.35,
-      r: 1 + Math.random() * 2,
-    }));
+    const mobile = isMobile();
+    const count = mobile ? 22 : 44; // optimized count
+    const nodes = Array.from({ length: count }, () => {
+      const w = canvas.width > 0 ? canvas.width : window.innerWidth;
+      const h = canvas.height > 0 ? canvas.height : window.innerHeight;
+      return {
+        x: Math.random() * w,
+        y: Math.random() * h,
+        vx: (Math.random() - 0.5) * 0.4,
+        vy: (Math.random() - 0.5) * 0.4,
+        r: 1.5 + Math.random() * 2,
+      };
+    });
 
-    let mx = canvas.width / 2,
-      my = canvas.height / 2;
+    let mx = -9999, my = -9999;
     hero.addEventListener('mousemove', (e) => {
       const rect = hero.getBoundingClientRect();
       mx = e.clientX - rect.left;
       my = e.clientY - rect.top;
     });
 
+    hero.addEventListener('mouseleave', () => {
+      mx = -9999;
+      my = -9999;
+    });
+
     const draw = () => {
       requestAnimationFrame(draw);
+      
+      // Auto-recheck dimensions if initialized before layout
+      if (canvas.width <= 0 || canvas.height <= 0) {
+        resize();
+      }
+
       ctx.clearRect(0, 0, canvas.width, canvas.height);
 
+      const maxDist = mobile ? 100 : 135;
+
       nodes.forEach((n) => {
+        // Re-anchor if out of bounds on resize
+        if (n.x < 0 || n.x > canvas.width) n.x = Math.random() * canvas.width;
+        if (n.y < 0 || n.y > canvas.height) n.y = Math.random() * canvas.height;
+
         n.x += n.vx;
         n.y += n.vy;
         if (n.x < 0 || n.x > canvas.width) n.vx *= -1;
         if (n.y < 0 || n.y > canvas.height) n.vy *= -1;
 
-        const dx = n.x - mx,
-          dy = n.y - my;
-        const dist = Math.sqrt(dx * dx + dy * dy);
-        if (dist < 120) {
-          n.vx += (dx / dist) * 0.1;
-          n.vy += (dy / dist) * 0.1;
+        // Interactive mouse gravity
+        if (mx > 0 && my > 0) {
+          const dx = n.x - mx;
+          const dy = n.y - my;
+          const dist = Math.sqrt(dx * dx + dy * dy);
+          if (dist < 120 && dist > 0) {
+            n.vx += (dx / dist) * 0.08;
+            n.vy += (dy / dist) * 0.08;
+          }
         }
+
         const speed = Math.sqrt(n.vx * n.vx + n.vy * n.vy);
-        if (speed > 2) {
-          n.vx = (n.vx / speed) * 2;
-          n.vy = (n.vy / speed) * 2;
+        if (speed > 1.8) {
+          n.vx = (n.vx / speed) * 1.8;
+          n.vy = (n.vy / speed) * 1.8;
         }
 
         ctx.beginPath();
         ctx.arc(n.x, n.y, n.r, 0, Math.PI * 2);
-        ctx.fillStyle = 'rgba(184, 111, 82, 0.45)';
+        ctx.fillStyle = 'rgba(184, 111, 82, 0.55)';
         ctx.fill();
       });
 
@@ -261,12 +297,12 @@ export class HeroComponent implements OnInit, OnDestroy, AfterViewInit {
           const dx = nodes[i].x - nodes[j].x;
           const dy = nodes[i].y - nodes[j].y;
           const d = Math.sqrt(dx * dx + dy * dy);
-          if (d < 130) {
+          if (d < maxDist) {
             ctx.beginPath();
             ctx.moveTo(nodes[i].x, nodes[i].y);
             ctx.lineTo(nodes[j].x, nodes[j].y);
-            ctx.strokeStyle = `rgba(169, 154, 136, ${0.16 * (1 - d / 130)})`;
-            ctx.lineWidth = 0.7;
+            ctx.strokeStyle = `rgba(169, 154, 136, ${0.22 * (1 - d / maxDist)})`;
+            ctx.lineWidth = 0.75;
             ctx.stroke();
           }
         }
