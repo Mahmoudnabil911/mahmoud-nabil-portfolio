@@ -56,7 +56,7 @@ export class ProjectsComponent implements AfterViewInit {
         'i18next',
         'RESTful APIs',
       ],
-      demoUrl: 'https://dr-saif-clinic.vercel.app/',
+      demoUrl: 'https://saif-aldeen.com/login',
       highlights: [
         'Healthcare ERP & CRM',
         'Arabic RTL Support',
@@ -169,7 +169,7 @@ export class ProjectsComponent implements AfterViewInit {
     },
   ];
 
-  constructor(private sectionAnim: SectionAnimationsService) {}
+  constructor(private sectionAnim: SectionAnimationsService) { }
 
   ngAfterViewInit(): void {
     // ── Section-level enter/exit ──────────────────────────────
