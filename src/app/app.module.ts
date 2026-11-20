@@ -13,6 +13,7 @@ import { SkillsComponent } from './components/skills/skills.component';
 import { ExperienceComponent } from './components/experience/experience.component';
 import { ProjectsComponent } from './components/projects/projects.component';
 import { ContactComponent } from './components/contact/contact.component';
+import { AredoDetailComponent } from './components/aredo-detail/aredo-detail.component';
 
 @NgModule({
   declarations: [
@@ -24,6 +25,7 @@ import { ContactComponent } from './components/contact/contact.component';
     ExperienceComponent,
     ProjectsComponent,
     ContactComponent,
+    AredoDetailComponent,
   ],
   imports: [BrowserModule, CommonModule, AppRoutingModule, FormsModule, HttpClientModule],
   providers: [],

@@ -1,0 +1,116 @@
+<div class="aredo-page">
+
+  <!-- ── Back button ───────────────────────────────────── -->
+  <button class="ap-back-btn" (click)="goBack()" aria-label="Back to portfolio">
+    <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+      stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+      <path d="M19 12H5" />
+      <path d="m12 5-7 7 7 7" />
+    </svg>
+    Back to Portfolio
+  </button>
+
+  <!-- ── Hero ──────────────────────────────────────────── -->
+  <header class="ap-hero">
+    <div class="ap-hero-bg"></div>
+    <div class="ap-hero-content">
+      <div class="ap-hero-badge">📱 Mobile App · React Native (Expo)</div>
+      <h1 class="ap-hero-title">Aredo HR</h1>
+      <p class="ap-hero-subtitle">
+        A cross-platform HR &amp; Attendance app (Android &amp; iOS) with biometric authentication,
+        geofencing, device binding, and a full employee–manager workflow.
+      </p>
+      <div class="ap-tech-row">
+        <span class="ap-tech-badge" *ngFor="let tech of technologies">{{ tech }}</span>
+      </div>
+      <div class="ap-scroll-hint">
+        <span>Scroll to explore</span>
+        <svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="none"
+          stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+          <path d="M12 5v14" />
+          <path d="m19 12-7 7-7-7" />
+        </svg>
+      </div>
+    </div>
+  </header>
+
+  <!-- ── Screenshots ───────────────────────────────────── -->
+  <section class="ap-section ap-screenshots">
+    <div class="ap-container">
+      <h2 class="ap-section-title">App Screenshots</h2>
+      <div class="ap-phones-row">
+        <div class="ap-phone-mockup" *ngFor="let shot of screenshots">
+          <div class="ap-phone-frame">
+            <div class="ap-phone-notch"></div>
+            <div class="ap-phone-screen">
+              <img [src]="shot.src" class="ap-screen-img" />
+            </div>
+            <div class="ap-phone-home-bar"></div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ── Project Overview ──────────────────────────────── -->
+  <section class="ap-section ap-overview">
+    <div class="ap-container">
+      <h2 class="ap-section-title">Project Overview</h2>
+      <div class="ap-overview-grid">
+        <div class="ap-overview-card">
+          <span class="ap-ov-icon">🎯</span>
+          <h3>Purpose</h3>
+          <p>Built for a company client to manage employee attendance, leaves, payroll, and HR workflows — covering both
+            employee and department-manager roles in one unified app.</p>
+        </div>
+        <div class="ap-overview-card">
+          <span class="ap-ov-icon">📱</span>
+          <h3>Platform</h3>
+          <p>Cross-platform (Android &amp; iOS) built with React Native Expo. Shipped with native biometric APIs on both
+            platforms without ejecting from managed workflow.</p>
+        </div>
+        <div class="ap-overview-card">
+          <span class="ap-ov-icon">🔒</span>
+          <h3>Security</h3>
+          <p>Multi-layer security: biometric → live face capture → backend liveness check → device UID binding per
+            account stored in encrypted secure storage.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ── Key Features ──────────────────────────────────── -->
+  <section class="ap-section ap-features">
+    <div class="ap-container">
+      <h2 class="ap-section-title">Key Features</h2>
+      <div class="ap-features-grid">
+        <div class="ap-feature-card" *ngFor="let f of features">
+          <div class="ap-feature-icon">{{ f.icon }}</div>
+          <h3 class="ap-feature-title">{{ f.title }}</h3>
+          <p class="ap-feature-desc">{{ f.desc }}</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ── Tech Stack ────────────────────────────────────── -->
+  <section class="ap-section ap-stack">
+    <div class="ap-container">
+      <h2 class="ap-section-title">Tech Stack</h2>
+      <div class="ap-stack-grid">
+        <div class="ap-stack-item" *ngFor="let tech of technologies">
+          <span class="ap-stack-dot"></span>
+          {{ tech }}
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ── Footer CTA ────────────────────────────────────── -->
+  <div class="ap-footer-cta">
+    <button class="ap-cta-btn" (click)="goBack()">
+      ← Back to All Projects
+    </button>
+  </div>
+
+</div>

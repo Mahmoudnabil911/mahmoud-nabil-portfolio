@@ -18,8 +18,8 @@ export class ProjectsComponent implements AfterViewInit {
       subtitle: 'Attendance & HR Mobile App',
       description:
         'Built a cross-platform HR and attendance app (Android & iOS) for a company client, covering full employee and department-manager workflows. Features biometric authentication (fingerprint/Face ID), live face capture with backend liveness detection, geofencing-based attendance, and device binding with secure storage.',
-      image: '/assets/Group.png',
-      imageClass: 'contain-img',
+      image: 'aredo',
+      imageClass: '',
       technologies: [
         'React Native (Expo)',
         'TypeScript',
@@ -31,6 +31,7 @@ export class ProjectsComponent implements AfterViewInit {
         'Secure Storage',
       ],
       demoUrl: '#',
+      detailRoute: '/projects/aredo-hr',
       highlights: [
         'Biometric Auth',
         'Geofencing',
@@ -162,6 +163,7 @@ export class ProjectsComponent implements AfterViewInit {
       image: 'lms',
       technologies: ['Angular', 'SCSS', 'RxJS', 'GSAP', 'REST API'],
       demoUrl: '#',
+      detailRoute: '/projects/aredo-hr',
       highlights: ['Video Streaming', 'Progress Tracking', 'Interactive UI'],
       inProgress: true,
     },

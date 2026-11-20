@@ -101,6 +101,18 @@
     background: rgba(255, 255, 255, 0.02);
 }
 
+/* Aredo HR — portrait phone screenshot centred in landscape card */
+.aredo-img {
+    object-fit: contain;
+    object-position: center;
+    height: 100%;
+    width: auto;
+    max-width: 100%;
+    margin: 0 auto;
+    display: block;
+    background: linear-gradient(135deg, #1a1a2e 0%, #16213e 100%);
+}
+
 @media (max-width: 768px) {
     .contain-img {
         padding: 0.5rem;

@@ -38,10 +38,14 @@
 
 <app-header></app-header>
 <main>
-  <app-hero></app-hero>
-  <app-about></app-about>
-  <app-skills></app-skills>
-  <app-experience></app-experience>
-  <app-projects></app-projects>
-  <app-contact></app-contact>
+  <router-outlet></router-outlet>
+  <!-- Home page sections — shown only on root route -->
+  <ng-container *ngIf="isHome">
+    <app-hero></app-hero>
+    <app-about></app-about>
+    <app-skills></app-skills>
+    <app-experience></app-experience>
+    <app-projects></app-projects>
+    <app-contact></app-contact>
+  </ng-container>
 </main>
