@@ -1,4 +1,11 @@
-import { Component, OnInit, OnDestroy, NgZone, ChangeDetectorRef } from '@angular/core';
+import {
+  Component,
+  OnInit,
+  OnDestroy,
+  NgZone,
+  ChangeDetectorRef,
+} from '@angular/core';
+import { Router } from '@angular/router';
 import { Subscription } from 'rxjs';
 import { ThemeService } from '../../services/theme.service';
 
@@ -22,6 +29,7 @@ export class HeaderComponent implements OnInit, OnDestroy {
     public themeService: ThemeService,
     private zone: NgZone,
     private cdr: ChangeDetectorRef,
+    private router: Router,
   ) {}
 
   ngOnInit(): void {
@@ -36,15 +44,19 @@ export class HeaderComponent implements OnInit, OnDestroy {
       const onScroll = () => {
         if (!ticking) {
           window.requestAnimationFrame(() => {
-            const scrollTop = window.pageYOffset || document.documentElement.scrollTop;
+            const scrollTop =
+              window.pageYOffset || document.documentElement.scrollTop;
             const scrollHeight =
               document.documentElement.scrollHeight -
               document.documentElement.clientHeight;
             const scrolled = scrollTop > 50;
-            const progress = scrollHeight > 0 ? (scrollTop / scrollHeight) * 100 : 0;
+            const progress =
+              scrollHeight > 0 ? (scrollTop / scrollHeight) * 100 : 0;
 
             // Direct DOM update for smooth progress bar without CD cycles
-            const progressBar = document.querySelector('.scroll-progress') as HTMLElement;
+            const progressBar = document.querySelector(
+              '.scroll-progress',
+            ) as HTMLElement;
             if (progressBar) {
               progressBar.style.width = progress + '%';
             }
@@ -63,7 +75,8 @@ export class HeaderComponent implements OnInit, OnDestroy {
       };
 
       window.addEventListener('scroll', onScroll, { passive: true });
-      this.scrollListener = () => window.removeEventListener('scroll', onScroll);
+      this.scrollListener = () =>
+        window.removeEventListener('scroll', onScroll);
 
       const onResize = () => {
         if (window.innerWidth > 768 && this.isMenuOpen) {
@@ -74,7 +87,8 @@ export class HeaderComponent implements OnInit, OnDestroy {
         }
       };
       window.addEventListener('resize', onResize, { passive: true });
-      this.resizeListener = () => window.removeEventListener('resize', onResize);
+      this.resizeListener = () =>
+        window.removeEventListener('resize', onResize);
     });
   }
 
@@ -90,10 +104,27 @@ export class HeaderComponent implements OnInit, OnDestroy {
 
   scrollToSection(sectionId: string): void {
     this.closeMenu();
-    const element = document.getElementById(sectionId);
-    if (element) {
-      element.scrollIntoView({ behavior: 'smooth', block: 'start' });
+
+    const scrollAfterNavigation = () => {
+      window.setTimeout(() => {
+        const element = document.getElementById(sectionId);
+        if (element) {
+          element.scrollIntoView({ behavior: 'smooth', block: 'start' });
+        }
+      }, 300);
+    };
+
+    const isHome = this.router.url === '/' || this.router.url === '';
+
+    if (isHome) {
+      const element = document.getElementById(sectionId);
+      if (element) {
+        element.scrollIntoView({ behavior: 'smooth', block: 'start' });
+      }
+      return;
     }
+
+    this.router.navigate(['/']).then(scrollAfterNavigation);
   }
 
   toggleMenu(): void {
@@ -102,5 +133,11 @@ export class HeaderComponent implements OnInit, OnDestroy {
 
   closeMenu(): void {
     this.isMenuOpen = false;
+  }
+
+  navigateHomeAndScroll(sectionId: string): void {
+    this.router.navigate(['']).then(() => {
+      this.scrollToSection(sectionId);
+    });
   }
 }
