@@ -199,7 +199,7 @@ export class HeroComponent implements OnInit, OnDestroy, AfterViewInit {
     canvas.className = 'hero-particle-canvas';
     canvas.style.cssText =
       'position:absolute;inset:0;width:100%;height:100%;pointer-events:none;z-index:1;';
-    
+
     // Insert into hero background or beginning of hero
     const bg = hero.querySelector('.hero-background');
     if (bg) {
@@ -260,7 +260,7 @@ export class HeroComponent implements OnInit, OnDestroy, AfterViewInit {
 
       // Save CPU/GPU — pause animation loop when hero is off-screen
       if (!isVisible) return;
-      
+
       // Auto-recheck dimensions if initialized before layout
       if (canvas.width <= 0 || canvas.height <= 0) {
         resize();
@@ -339,9 +339,11 @@ export class HeroComponent implements OnInit, OnDestroy, AfterViewInit {
 
   downloadCV(): void {
     const link = document.createElement('a');
-    link.href = '/assets/cv/Mahmoud_Nabil_CV.pdf';
+    link.href = 'assets/cv/Mn.Cv2027.pdf';
     link.download = 'Mahmoud_Nabil_CV.pdf';
+    document.body.appendChild(link);
     link.click();
+    document.body.removeChild(link);
   }
 
   scrollToProjects(): void {
