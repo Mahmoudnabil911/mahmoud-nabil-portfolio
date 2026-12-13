@@ -78,76 +78,163 @@ export const PROJECTS_DATA: ProjectItem[] = [
     subtitle: 'ERP & CRM Dashboard',
     categoryBadge: 'Web Application · Healthcare ERP & CRM',
     description:
-      'Built a healthcare ERP and CRM dashboard covering patients, appointments, medical records, prescriptions, invoices, services, purchases, suppliers, employees, payroll, vouchers, and reports, with Arabic RTL support.',
+      'A web-based clinic and beauty-center management system covering appointments, customer records, medical visits, prescriptions, employees, HR, inventory, invoicing, financial operations, WhatsApp notifications, audit logs, dashboards, and doctor workflows.',
     heroSubtitle:
-      'A comprehensive healthcare ERP & CRM platform unifying clinical workflows, patient records, billing, inventory, HR payroll, and financial reporting with full Arabic RTL support.',
+      'A comprehensive healthcare ERP and CRM platform that digitizes clinic operations—from appointments and patient medical files to billing, purchases, payroll, reporting, and doctor workflows—in one Arabic-first dashboard.',
     image: '/assets/White Smoke.svg',
     imageClass: 'dr-saif-img',
     technologies: [
       'React 19',
       'TypeScript',
-      'Vite',
+      'TanStack Start',
+      'TanStack Router',
       'TanStack Query',
-      'Zustand',
-      'Tailwind CSS',
-      'i18next',
-      'RESTful APIs',
+      'Vite',
+      'Tailwind CSS 4',
+      'Radix UI',
+      'React Hook Form',
+      'Zod',
+      'Axios',
+      'Recharts',
+      'Lucide React',
+      'SweetAlert2',
+      'Sonner',
+      'date-fns',
+      'ESLint',
+      'Prettier',
+      'Lovable',
+      'Nitro',
+      'Vercel',
     ],
     demoUrl: 'https://saif-aldeen.com/login',
     detailRoute: '/projects/dr-saif-clinic',
     highlights: [
-      'Healthcare ERP & CRM',
+      'Clinic ERP & CRM',
+      'Appointments & Patient Files',
       'Arabic RTL Support',
-      'Business Reports',
+      'Finance & Payroll',
     ],
-    screenshots: [],
+    screenshots: [
+      {
+        src: 'assets/projects/dr-saif-clinic/saif-dashboard.png',
+        caption:
+          'لوحة التحكم — Overview KPIs, Performance Chart & Quick Actions',
+      },
+      {
+        src: 'assets/projects/dr-saif-clinic/saif-clients.png',
+        caption: 'العملاء — Patient Directory, Filtering & Account Actions',
+      },
+      {
+        src: 'assets/projects/dr-saif-clinic/saif-appointments.png',
+        caption: 'الحجوزات والمواعيد — Appointments & Booking Management',
+      },
+      {
+        src: 'assets/projects/dr-saif-clinic/saif-departments.png',
+        caption: 'الأقسام — Clinic Departments & Service Providers',
+      },
+      {
+        src: 'assets/projects/dr-saif-clinic/saif-services.png',
+        caption: 'الخدمات — Medical Services, Pricing & Duration Catalog',
+      },
+      {
+        src: 'assets/Dark.png',
+        caption: 'Dark Mode — لوحة التحكم والإحصاءات الرئيسية',
+      },
+      {
+        src: 'assets/Dark 2.png',
+        caption: 'Dark Mode — إدارة العملاء والملفات',
+      },
+      {
+        src: 'assets/Dark 3.png',
+        caption: 'Dark Mode — الحجوزات والمواعيد',
+      },
+      {
+        src: 'assets/Dark 4.png',
+        caption: 'Dark Mode — الحسابات والفواتير والمعاملات المالية',
+      },
+    ],
     overview: [
       {
         icon: '🏥',
-        title: 'Purpose',
-        desc: 'Designed to digitize end-to-end clinic operations—connecting reception, doctors, pharmacy/purchases, accounting, and HR in one unified dashboard.',
+        title: 'Clinic & Beauty-Center ERP',
+        desc: 'A web-based management system that centralizes daily operations for clinics and beauty centers, from patient intake and appointments to medical visits and financial administration.',
       },
       {
-        icon: '⚡',
-        title: 'Architecture',
-        desc: 'Built with React 19, TypeScript, TanStack Query for server-state caching and synchronization, and Zustand for fast client-side UI state.',
+        icon: '🧩',
+        title: 'Modular Architecture',
+        desc: 'Organized around feature folders for routes, hooks, reusable components, shared libraries, and assets. This modular structure keeps clinical, administrative, and reporting workflows maintainable and scalable.',
       },
       {
         icon: '🌐',
-        title: 'Localization & UX',
-        desc: 'Full Arabic RTL and English support powered by i18next and Tailwind CSS, tailored for daily high-volume clinical and administrative use.',
+        title: 'Arabic-First Experience',
+        desc: 'Provides a responsive Arabic RTL interface with a consistent patient, employee, and management workflow, supported by accessible UI components and clear operational analytics.',
+      },
+      {
+        icon: '⚡',
+        title: 'Modern React Stack',
+        desc: 'Built with React 19 and TypeScript, using TanStack Start and Router for the full-stack application, TanStack Query for API data and caching, and Tailwind CSS 4 for the interface.',
       },
     ],
     features: [
       {
-        icon: '🩺',
-        title: 'Patients & Medical Records',
-        desc: 'Complete patient profiles, visit history, medical records, and digital prescriptions organized for quick clinical access.',
+        icon: '📅',
+        title: 'Appointments & Calendars',
+        desc: 'Manage appointment calendars, bookings, scheduling statuses, services, departments, and provider availability in one organized workflow.',
       },
       {
-        icon: '📅',
-        title: 'Appointments & Services',
-        desc: 'Scheduling workflows and medical service catalog management with clear status tracking.',
+        icon: '👤',
+        title: 'Customers & Medical Files',
+        desc: 'Maintain complete customer profiles, medical files, visit history, and records for reliable and fast access during clinic operations.',
+      },
+      {
+        icon: '🩺',
+        title: 'Visits & Prescriptions',
+        desc: 'Support medical visits and doctors with digital prescriptions and structured treatment workflows.',
+      },
+      {
+        icon: '👥',
+        title: 'Employees & Departments',
+        desc: 'Organize employees, departments, roles, service providers, and internal responsibilities across the clinic.',
       },
       {
         icon: '🧾',
-        title: 'Invoices & Vouchers',
-        desc: 'Automated patient billing, payment vouchers, and financial transaction tracking.',
+        title: 'Invoices & Receipts',
+        desc: 'Manage invoices, payment receipts, vouchers, cashboxes, and patient financial transactions.',
       },
       {
         icon: '📦',
         title: 'Purchases & Suppliers',
-        desc: 'Supplier directory and procurement tracking for clinic supplies and medical inventory.',
+        desc: 'Track purchases, purchase returns, supplier records, clinic supplies, and procurement operations.',
       },
       {
-        icon: '👥',
-        title: 'Employees & Payroll',
-        desc: 'Staff management, roles, and payroll calculations integrated directly into the ERP.',
+        icon: '💰',
+        title: 'Expenses & Payroll',
+        desc: 'Handle expenses, employee payroll, salary advances, and operational cash movements.',
       },
       {
         icon: '📊',
-        title: 'Business Reports',
-        desc: 'Actionable financial and operational reports giving clinic management real-time visibility.',
+        title: 'Financial & Operational Reports',
+        desc: 'Use Recharts-based dashboards and reports to monitor performance, revenue, and key clinic operations.',
+      },
+      {
+        icon: '💬',
+        title: 'Notifications & WhatsApp',
+        desc: 'Provide operational notifications and integrate WhatsApp communication into customer follow-up workflows.',
+      },
+      {
+        icon: '🔒',
+        title: 'Audit Logs & Settings',
+        desc: 'Track important system actions with audit logs while managing centralized system settings and administrative configuration.',
+      },
+      {
+        icon: '📈',
+        title: 'Dashboard Analytics',
+        desc: 'Present business KPIs, performance charts, quick actions, and operational summaries through role-focused dashboards.',
+      },
+      {
+        icon: '🩻',
+        title: 'Doctor Portal',
+        desc: 'Give doctors dedicated access to patient, appointment, visit, prescription, and clinical workflows.',
       },
     ],
   },
@@ -310,11 +397,16 @@ export const PROJECTS_DATA: ProjectItem[] = [
     ],
     demoUrl: 'https://cairah.ai/home',
     detailRoute: '/projects/cairah',
-    highlights: ['Triangle Shield Model', 'GSAP ScrollTrigger', 'Early Access & Providers'],
+    highlights: [
+      'Triangle Shield Model',
+      'GSAP ScrollTrigger',
+      'Early Access & Providers',
+    ],
     screenshots: [
       {
         src: 'assets/projects/cairah/cairah-hero.png',
-        caption: 'Hero Section — AI Mental Health Companion & Cookie Consent Banner',
+        caption:
+          'Hero Section — AI Mental Health Companion & Cookie Consent Banner',
       },
       {
         src: 'assets/projects/cairah/cairah-how-it-works.png',
@@ -330,7 +422,8 @@ export const PROJECTS_DATA: ProjectItem[] = [
       },
       {
         src: 'assets/projects/cairah/cairah-sleep.png',
-        caption: 'Triangle Shield (Sleep) — Pattern Tracking & Sleep Assessment',
+        caption:
+          'Triangle Shield (Sleep) — Pattern Tracking & Sleep Assessment',
       },
       {
         src: 'assets/projects/cairah/cairah-nutrition.png',
@@ -342,11 +435,13 @@ export const PROJECTS_DATA: ProjectItem[] = [
       },
       {
         src: 'assets/projects/cairah/cairah-early-access.png',
-        caption: 'Early Access Request — Lead Capture & Interest Selection Form',
+        caption:
+          'Early Access Request — Lead Capture & Interest Selection Form',
       },
       {
         src: 'assets/projects/cairah/cairah-dashboard.png',
-        caption: 'Cairah Admin Dashboard — Analytics, Early Access, Feedback & Providers',
+        caption:
+          'Cairah Admin Dashboard — Analytics, Early Access, Feedback & Providers',
       },
     ],
     overview: [
@@ -413,11 +508,7 @@ export const PROJECTS_DATA: ProjectItem[] = [
     technologies: ['Angular', 'TypeScript', 'SCSS', 'GSAP', 'RESTful APIs'],
     demoUrl: 'https://antika.world/',
     detailRoute: '/projects/antika-world',
-    highlights: [
-      'Cultural Experiences',
-      'Retail Directory',
-      'Event Calendar',
-    ],
+    highlights: ['Cultural Experiences', 'Retail Directory', 'Event Calendar'],
     screenshots: [],
     overview: [
       {
@@ -561,4 +652,3 @@ export const PROJECTS_DATA: ProjectItem[] = [
     ],
   },
 ];
-
