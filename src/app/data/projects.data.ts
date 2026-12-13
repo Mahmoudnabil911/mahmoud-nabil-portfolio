@@ -264,7 +264,116 @@ export const PROJECTS_DATA: ProjectItem[] = [
       'Arabic/English Localization',
       'RTL/LTR Support',
     ],
-    screenshots: [],
+    screenshots: [
+      {
+        src: 'assets/projects/react-pos-system/pos-login-light-en.png',
+        caption: 'Sign In — English & Light Mode',
+      },
+      {
+        src: 'assets/projects/react-pos-system/pos-login-dark-en.png',
+        caption: 'Sign In — English & Dark Mode',
+      },
+      {
+        src: 'assets/projects/react-pos-system/pos-register-light-en.png',
+        caption: 'Registration — English & Light Mode',
+      },
+      {
+        src: 'assets/projects/react-pos-system/pos-dashboard-light-en.png',
+        caption: 'Dashboard — English & Light Mode',
+      },
+      {
+        src: 'assets/projects/react-pos-system/pos-dashboard-dark-en.png',
+        caption: 'Dashboard — English & Dark Mode',
+      },
+      {
+        src: 'assets/projects/react-pos-system/pos-dashboard-light-ar.png',
+        caption: 'لوحة التحكم — Arabic & Light Mode',
+      },
+      {
+        src: 'assets/projects/react-pos-system/pos-dashboard-dark-ar.png',
+        caption: 'لوحة التحكم — Arabic & Dark Mode',
+      },
+      {
+        src: 'assets/projects/react-pos-system/pos-pos-light-en.png',
+        caption: 'Point of Sale — English & Light Mode',
+      },
+      {
+        src: 'assets/projects/react-pos-system/pos-pos-dark-en.png',
+        caption: 'Point of Sale — English & Dark Mode',
+      },
+      {
+        src: 'assets/projects/react-pos-system/pos-pos-light-ar.png',
+        caption: 'نظام نقاط البيع — Arabic & Light Mode',
+      },
+      {
+        src: 'assets/projects/react-pos-system/pos-pos-dark-ar.png',
+        caption: 'نظام نقاط البيع — Arabic & Dark Mode',
+      },
+      {
+        src: 'assets/projects/react-pos-system/pos-sales-light-en.png',
+        caption: 'Sales — English & Light Mode',
+      },
+      {
+        src: 'assets/projects/react-pos-system/pos-sales-dark-en.png',
+        caption: 'Sales — English & Dark Mode',
+      },
+      {
+        src: 'assets/projects/react-pos-system/pos-sales-light-ar.png',
+        caption: 'المبيعات — Arabic & Light Mode',
+      },
+      {
+        src: 'assets/projects/react-pos-system/pos-sales-dark-ar.png',
+        caption: 'المبيعات — Arabic & Dark Mode',
+      },
+      {
+        src: 'assets/projects/react-pos-system/pos-customers-light-en.png',
+        caption: 'Customers — English & Light Mode',
+      },
+      {
+        src: 'assets/projects/react-pos-system/pos-customers-dark-en.png',
+        caption: 'Customers — English & Dark Mode',
+      },
+      {
+        src: 'assets/projects/react-pos-system/pos-customers-light-ar.png',
+        caption: 'العملاء — Arabic & Light Mode',
+      },
+      {
+        src: 'assets/projects/react-pos-system/pos-customers-dark-ar.png',
+        caption: 'العملاء — Arabic & Dark Mode',
+      },
+      {
+        src: 'assets/projects/react-pos-system/pos-suppliers-light-en.png',
+        caption: 'Suppliers — English & Light Mode',
+      },
+      {
+        src: 'assets/projects/react-pos-system/pos-suppliers-dark-en.png',
+        caption: 'Suppliers — English & Dark Mode',
+      },
+      {
+        src: 'assets/projects/react-pos-system/pos-suppliers-light-ar.png',
+        caption: 'الموردون — Arabic & Light Mode',
+      },
+      {
+        src: 'assets/projects/react-pos-system/pos-suppliers-dark-ar.png',
+        caption: 'الموردون — Arabic & Dark Mode',
+      },
+      {
+        src: 'assets/projects/react-pos-system/pos-employees-light-en.png',
+        caption: 'Employees — English & Light Mode',
+      },
+      {
+        src: 'assets/projects/react-pos-system/pos-employees-dark-en.png',
+        caption: 'Employees — English & Dark Mode',
+      },
+      {
+        src: 'assets/projects/react-pos-system/pos-employees-light-ar.png',
+        caption: 'الموظفون — Arabic & Light Mode',
+      },
+      {
+        src: 'assets/projects/react-pos-system/pos-employees-dark-ar.png',
+        caption: 'الموظفون — Arabic & Dark Mode',
+      },
+    ],
     overview: [
       {
         icon: '🛒',
@@ -302,6 +411,16 @@ export const PROJECTS_DATA: ProjectItem[] = [
         icon: '🧭',
         title: 'Structured Navigation',
         desc: 'Smooth multi-view routing powered by React Router and lightweight Zustand stores.',
+      },
+      {
+        icon: '🌐',
+        title: 'Arabic & English Locales',
+        desc: 'Complete application localization with seamless language switching and automatic RTL/LTR layout mirroring across authentication, dashboard, and management screens.',
+      },
+      {
+        icon: '🌗',
+        title: 'Dark & Light Themes',
+        desc: 'Consistent, accessible visual themes across every module, including login, POS checkout, analytics, sales, customers, suppliers, and employee screens.',
       },
     ],
   },
