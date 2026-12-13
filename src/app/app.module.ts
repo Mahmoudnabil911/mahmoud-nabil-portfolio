@@ -14,6 +14,7 @@ import { ExperienceComponent } from './components/experience/experience.componen
 import { ProjectsComponent } from './components/projects/projects.component';
 import { ContactComponent } from './components/contact/contact.component';
 import { AredoDetailComponent } from './components/aredo-detail/aredo-detail.component';
+import { ProjectDetailComponent } from './components/project-detail/project-detail.component';
 
 @NgModule({
   declarations: [
@@ -26,6 +27,7 @@ import { AredoDetailComponent } from './components/aredo-detail/aredo-detail.com
     ProjectsComponent,
     ContactComponent,
     AredoDetailComponent,
+    ProjectDetailComponent,
   ],
   imports: [BrowserModule, CommonModule, AppRoutingModule, FormsModule, HttpClientModule],
   providers: [],
