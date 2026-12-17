@@ -7,6 +7,7 @@ import { ScrollTrigger } from 'gsap/ScrollTrigger';
 import { TextPlugin } from 'gsap/TextPlugin';
 
 gsap.registerPlugin(ScrollTrigger, TextPlugin);
+ScrollTrigger.config({ ignoreMobileResize: true });
 
 /** True on any touch/mobile device — used to skip GPU-heavy effects */
 const isMobile = (): boolean =>

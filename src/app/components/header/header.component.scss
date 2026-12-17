@@ -23,9 +23,12 @@
   position: absolute;
   top: 0;
   left: 0;
+  width: 100%;
   height: 2px;
   background: var(--color-terracotta);
-  transition: width 0.1s ease;
+  transform-origin: left center;
+  transform: scaleX(0);
+  will-change: transform;
   z-index: 1001;
 }
 
@@ -140,9 +143,13 @@
 @media (max-width: 768px) {
   .header {
     padding: 1rem 1.5rem;
+    backdrop-filter: none;
+    -webkit-backdrop-filter: none;
+    background: var(--bg-primary);
 
     &.scrolled {
       padding: 0.8rem 1.5rem;
+      background: var(--bg-primary);
     }
   }
 

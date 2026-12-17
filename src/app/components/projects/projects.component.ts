@@ -87,34 +87,35 @@ export class ProjectsComponent implements AfterViewInit {
   }
 
   animateProjects(): void {
-    // Set initial state
-    gsap.set('.project-card', {
-      scale: 0.75,
-      opacity: 0,
-      y: 60,
-      rotationY: -15,
-    });
+    const mobile = typeof window !== 'undefined' && window.innerWidth <= 768;
+
+    // Set initial state (2D-only on mobile for 60 FPS scrolling)
+    gsap.set(
+      '.project-card',
+      mobile
+        ? { opacity: 0, y: 24 }
+        : { scale: 0.75, opacity: 0, y: 60, rotationY: -15 },
+    );
 
     const tl = gsap.timeline({
       scrollTrigger: {
         trigger: '.projects-section',
-        start: 'top 82%',
+        start: 'top 85%',
         once: true,
       },
     });
 
-    // Cards unfold like a fan, then settle
     tl.to('.project-card', {
       scale: 1,
       opacity: 1,
       y: 0,
       rotationY: 0,
-      duration: 0.9,
+      duration: mobile ? 0.45 : 0.9,
       stagger: {
-        amount: 0.8,
+        amount: mobile ? 0.25 : 0.8,
         from: 'start',
       },
-      ease: 'back.out(1.3)',
+      ease: mobile ? 'power2.out' : 'back.out(1.3)',
     });
 
     // Highlight badges pop in after cards

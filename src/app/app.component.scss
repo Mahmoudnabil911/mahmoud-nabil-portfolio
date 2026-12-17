@@ -176,6 +176,12 @@ main {
   will-change: transform;
 }
 
+@media (max-width: 768px), (pointer: coarse) {
+  .noise-overlay {
+    display: none;
+  }
+}
+
 @keyframes noise-shift {
   0%  { transform: translate(0, 0); }
   10% { transform: translate(-2%, -2%); }

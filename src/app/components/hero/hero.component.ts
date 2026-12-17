@@ -1,4 +1,4 @@
-import { Component, OnInit, OnDestroy, AfterViewInit } from '@angular/core';
+import { Component, OnInit, OnDestroy, AfterViewInit, NgZone } from '@angular/core';
 import gsap from 'gsap';
 import { ScrollTrigger } from 'gsap/ScrollTrigger';
 
@@ -19,6 +19,11 @@ export class HeroComponent implements OnInit, OnDestroy, AfterViewInit {
   fullText =
     'Building high-performance React, React Native, and Angular applications with modern UI/UX and scalable frontend architecture.';
   typingInterval: any;
+  private rafId: number | null = null;
+  private resizeHandler?: () => void;
+  private intersectionObserver?: IntersectionObserver;
+
+  constructor(private zone: NgZone) {}
 
   ngOnInit(): void {
     this.animateHero();
@@ -27,13 +32,18 @@ export class HeroComponent implements OnInit, OnDestroy, AfterViewInit {
 
   ngAfterViewInit(): void {
     this.initParallax();
-    // Neural-network particle constellation — reliable on all screens
-    this.initHeroParticleCanvas();
+    // Neural-network particle constellation — run outside NgZone for 60 FPS
+    this.zone.runOutsideAngular(() => {
+      this.initHeroParticleCanvas();
+    });
     this.initHeroExit();
   }
 
   ngOnDestroy(): void {
     if (this.typingInterval) clearInterval(this.typingInterval);
+    if (this.rafId !== null) cancelAnimationFrame(this.rafId);
+    if (this.resizeHandler) window.removeEventListener('resize', this.resizeHandler);
+    this.intersectionObserver?.disconnect();
   }
 
   // ── Entrance ─────────────────────────────────────────────────
@@ -101,15 +111,17 @@ export class HeroComponent implements OnInit, OnDestroy, AfterViewInit {
       });
     }
 
-    // Blob pulse — lighter on mobile
-    gsap.to('.blob', {
-      scale: mobile ? 1.1 : 1.25,
-      duration: mobile ? 3 : 4,
-      repeat: -1,
-      yoyo: true,
-      ease: 'sine.inOut',
-      stagger: 0.7,
-    });
+    // Blob pulse — desktop only (animating scale on blur(80px) causes heavy mobile jank)
+    if (!mobile) {
+      gsap.to('.blob', {
+        scale: 1.25,
+        duration: 4,
+        repeat: -1,
+        yoyo: true,
+        ease: 'sine.inOut',
+        stagger: 0.7,
+      });
+    }
   }
 
   // ── Parallax — disabled on mobile (scroll jank) ──────────────
@@ -144,46 +156,32 @@ export class HeroComponent implements OnInit, OnDestroy, AfterViewInit {
     });
   }
 
-  // ── Exit animation — GPU transform and opacity only (zero blur) ──
+  // ── Exit animation — desktop only (scrub on mobile fights touch scroll) ──
   initHeroExit(): void {
-    const mobile = isMobile();
+    if (isMobile()) return;
 
-    if (mobile) {
-      gsap.to('.hero-content', {
-        opacity: 0,
-        y: -30,
-        ease: 'none',
-        scrollTrigger: {
-          trigger: '.hero',
-          start: 'center top',
-          end: 'bottom top',
-          scrub: 1,
-        },
-      });
-    } else {
-      gsap.to('.hero-content', {
-        opacity: 0,
-        y: -60,
-        ease: 'none',
-        scrollTrigger: {
-          trigger: '.hero',
-          start: 'center top',
-          end: 'bottom top',
-          scrub: 1.2,
-        },
-      });
+    gsap.to('.hero-content', {
+      opacity: 0,
+      y: -60,
+      ease: 'none',
+      scrollTrigger: {
+        trigger: '.hero',
+        start: 'center top',
+        end: 'bottom top',
+        scrub: 1.2,
+      },
+    });
 
-      gsap.to('.hero-background', {
-        opacity: 0,
-        ease: 'none',
-        scrollTrigger: {
-          trigger: '.hero',
-          start: 'bottom 70%',
-          end: 'bottom top',
-          scrub: 1,
-        },
-      });
-    }
+    gsap.to('.hero-background', {
+      opacity: 0,
+      ease: 'none',
+      scrollTrigger: {
+        trigger: '.hero',
+        start: 'bottom 70%',
+        end: 'bottom top',
+        scrub: 1,
+      },
+    });
   }
 
   // ── Neural-network canvas — reliable across all devices ─────
@@ -216,7 +214,8 @@ export class HeroComponent implements OnInit, OnDestroy, AfterViewInit {
       canvas.height = h > 0 ? h : window.innerHeight;
     };
     resize();
-    window.addEventListener('resize', resize);
+    this.resizeHandler = resize;
+    window.addEventListener('resize', resize, { passive: true });
 
     const mobile = isMobile();
     const count = mobile ? 22 : 44; // optimized count
@@ -246,17 +245,17 @@ export class HeroComponent implements OnInit, OnDestroy, AfterViewInit {
 
     let isVisible = true;
     if (typeof IntersectionObserver !== 'undefined') {
-      const observer = new IntersectionObserver(
+      this.intersectionObserver = new IntersectionObserver(
         ([entry]) => {
           isVisible = entry.isIntersecting;
         },
         { threshold: 0.02 }
       );
-      observer.observe(hero);
+      this.intersectionObserver.observe(hero);
     }
 
     const draw = () => {
-      requestAnimationFrame(draw);
+      this.rafId = requestAnimationFrame(draw);
 
       // Save CPU/GPU — pause animation loop when hero is off-screen
       if (!isVisible) return;

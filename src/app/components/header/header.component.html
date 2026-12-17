@@ -1,5 +1,5 @@
 <header class="header" [class.scrolled]="isScrolled">
-    <div class="scroll-progress" [style.width.%]="scrollProgress"></div>
+    <div class="scroll-progress" [style.transform]="'scaleX(' + (scrollProgress / 100) + ')'"></div>
 
     <div class="header-content">
         <div class="logo" (click)="scrollToSection('hero')">

@@ -95,6 +95,27 @@
   .hero::before { inset: 0.75rem; }
 }
 
+@media (max-width: 768px) {
+  .blob {
+    filter: none;
+    opacity: 0.22;
+  }
+
+  .blob-1 {
+    background: radial-gradient(circle, var(--color-warm-sand) 0%, transparent 70%);
+  }
+
+  .blob-2 {
+    background: radial-gradient(circle, var(--color-terracotta) 0%, transparent 70%);
+    opacity: 0.14;
+  }
+
+  .blob-3 {
+    background: radial-gradient(circle, var(--color-muted-sage) 0%, transparent 70%);
+    opacity: 0.12;
+  }
+}
+
 /* ── Hero Content ────────────────────────────────────────────────────────── */
 .hero-content {
   position: relative;

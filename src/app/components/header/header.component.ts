@@ -53,12 +53,12 @@ export class HeaderComponent implements OnInit, OnDestroy {
             const progress =
               scrollHeight > 0 ? (scrollTop / scrollHeight) * 100 : 0;
 
-            // Direct DOM update for smooth progress bar without CD cycles
+            // Direct DOM update for smooth GPU-composited progress bar without CD cycles
             const progressBar = document.querySelector(
               '.scroll-progress',
             ) as HTMLElement;
             if (progressBar) {
-              progressBar.style.width = progress + '%';
+              progressBar.style.transform = `scaleX(${progress / 100})`;
             }
 
             // Only trigger Angular Change Detection when the scrolled state changes
