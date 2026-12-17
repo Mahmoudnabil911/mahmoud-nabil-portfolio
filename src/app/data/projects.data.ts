@@ -449,7 +449,12 @@ export const PROJECTS_DATA: ProjectItem[] = [
       '11+ Business Modules',
       'Kitchen Station',
     ],
-    screenshots: [],
+    screenshots: [
+      {
+        src: 'assets/projects/Babu/babu.png',
+        caption: 'Control Panel — Dashboard Analytics, Sales, Deposits & Recent Transactions',
+      },
+    ],
     overview: [
       {
         icon: '🍽️',
